@@ -56,13 +56,13 @@ Review my App Store metadata before I submit:
 
 ```bash
 # 1. Clone this repo
-git clone https://github.com/Saad-twinbit/appstore-metadata-review-marketplace.git
+git clone https://github.com/Saad-twinbit/appstore-metadata-review-skills.git
 
 # 2a. Install globally (available in every project)
-cp -r appstore-metadata-review-marketplace/skills/appstore-metadata-review ~/.claude/skills/
+cp -r appstore-metadata-review-skills/skills/appstore-metadata-review ~/.claude/skills/
 
 # 2b. …or install into a single project only
-cp -r appstore-metadata-review-marketplace/skills/appstore-metadata-review your-project/.claude/skills/
+cp -r appstore-metadata-review-skills/skills/appstore-metadata-review your-project/.claude/skills/
 ```
 
 Claude Code auto-discovers any folder containing a `SKILL.md` under `.claude/skills/`. Restart Claude Code and the skill is live.
@@ -72,7 +72,7 @@ Claude Code auto-discovers any folder containing a `SKILL.md` under `.claude/ski
 ## 🗂️ Directory Structure
 
 ```
-appstore-metadata-review-marketplace/
+appstore-metadata-review-skills/
 ├── README.md
 ├── LICENSE
 └── skills/
@@ -113,7 +113,7 @@ High rejection risk — 8 blockers, 5 risks. All fixable in metadata.
 ## 🔄 Updating
 
 ```bash
-cd appstore-metadata-review-marketplace && git pull
+cd appstore-metadata-review-skills && git pull
 cp -r skills/appstore-metadata-review ~/.claude/skills/
 ```
 
