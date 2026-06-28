@@ -30,6 +30,8 @@ Collect whatever the user has. Don't block on missing fields — review what's p
 
 If metadata is in a file (a `.json` export, `fastlane`/`deliver` `metadata/` folder, a doc), read it. Otherwise ask the user to paste it, or use AskUserQuestion to collect the key fields if they're unsure what to provide.
 
+**Screenshots and app previews are often actual image files** (e.g. a `screenshots/` folder, PNG/JPG paths, or images the user attaches). When image files are available, don't just describe the rules — **open each one with the Read tool and inspect it visually** (see step 2b). If the user mentions screenshots but gives no files, ask for the paths; only fall back to a rules-reminder if they're genuinely unavailable.
+
 ### 2. Run the checks
 Review every provided field against the checklist in `references/guidelines-checklist.md`. **Read that file** — it maps each guideline to concrete things to look for. Pay special attention to the high-frequency rejection causes called out below.
 
@@ -37,6 +39,18 @@ For each issue, determine **severity**:
 - **Blocker** — will almost certainly cause rejection (e.g. exceeds character limit, names a competing platform, mentions a price in the app name, hidden/placeholder content).
 - **Risk** — reviewer-dependent, often rejected (e.g. keyword stuffing in description, "best/#1" superlatives, vague IAP descriptions, beta/test language).
 - **Polish** — won't cause rejection but weakens the listing or invites scrutiny.
+
+### 2b. Inspect screenshots & app previews visually
+When the user provides screenshot or preview image files, **Read each image** and judge what you actually see against the §6 checklist in `references/guidelines-checklist.md`. This is where most screenshot rejections hide — a rules reminder can't catch them, but looking at the pixels can. For every image, check:
+
+- **Is it the real app UI?** Reject pure marketing art, splash/launch screens, lifestyle photography, or a feature graphic posing as a screenshot (2.3.3).
+- **Whose UI is it?** Android status bars, navigation gestures, or Material Design chrome mean a wrong/misleading asset (2.3.3).
+- **Do overlay captions over-promise or violate rules?** No prices, no "#1/best", no competitor names, and no described feature the app doesn't have.
+- **Any fakery?** Fake push notifications, fabricated 5-star/review badges, "rate us" prompts, or device frames that misrepresent the platform.
+- **Does it match the description and IAPs?** A screenshot showing a feature that isn't mentioned (or isn't in the build) is a 2.3.1 mismatch.
+- **App previews:** should look like device-captured footage of the app only — flag obvious non-app cutaways or fabricated transitions if you can tell from frames the user shares.
+
+Report findings **per screenshot** (e.g. "Screenshot 3") in the same severity buckets as everything else, and say briefly what you saw so the user can trust the judgment. If you genuinely can't tell from the image (e.g. low resolution, ambiguous), say so rather than guessing.
 
 ### 3. Report findings
 ALWAYS use this structure so the user can act fast:
@@ -65,7 +79,7 @@ ALWAYS use this structure so the user can act fast:
 For every finding, give a **concrete fix** — ideally the rewritten text, not just "shorten this." When you propose replacement copy, respect the character limit and show the resulting count, e.g. `(28/30)`.
 
 ### 4. Offer the cross-checks
-After the report, remind the user of the things metadata review *can't* verify but reviewers will: that screenshots/description match real in-app functionality, that all features in the description are reachable without a hidden code, that demo account credentials are provided if login is required, and that the privacy "nutrition label" matches actual data collection.
+After the report, remind the user of the things this review *can't* fully verify but reviewers will: that the app actually behaves the way the screenshots and description imply (visual review confirms an image is real app UI, but not that the feature works in the build), that every described feature is reachable without a hidden code, that demo account credentials are in the App Review notes if login is required, and that the privacy "nutrition label" matches actual data collection. If no screenshot files were provided, note that screenshots went unreviewed and offer to inspect them if the user shares the images.
 
 ## High-frequency rejection causes (check these first)
 
