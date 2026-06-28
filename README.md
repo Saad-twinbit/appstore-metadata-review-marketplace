@@ -21,7 +21,7 @@ Metadata rejections (Guideline 2.3 and friends) are among the most common and mo
 In Claude Code:
 
 ```
-/plugin marketplace add YOUR_GITHUB_USERNAME/appstore-metadata-review-marketplace
+/plugin marketplace add Saad-twinbit/appstore-metadata-review-marketplace
 /plugin install appstore-metadata-review@appstore-tools
 ```
 
