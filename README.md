@@ -1,22 +1,58 @@
-# App Store Metadata Review — Claude Code skill
+<div align="center">
 
-A Claude Code skill that reviews your **App Store Connect metadata** (app name, subtitle, keywords, description, promotional text, what's-new notes, screenshots, app previews, and in-app purchase metadata) against Apple's **App Review Guidelines** and flags likely rejection causes **before** you submit.
+# 🛡️ App Store Metadata Review
 
-Metadata rejections (Guideline 2.3 and friends) are among the most common and most avoidable App Review failures — each one costs a full review cycle. This skill catches them up front.
+**A Claude Code skill that reviews your App Store Connect metadata against Apple's App Review Guidelines — and flags likely rejection causes *before* you submit.**
 
-## What it checks
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Claude Code](https://img.shields.io/badge/Claude%20Code-skill-8A63D2.svg)](https://docs.claude.com/en/docs/claude-code)
+[![Platform](https://img.shields.io/badge/platform-iOS%20%7C%20macOS%20%7C%20App%20Store-lightgrey.svg)]()
+[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](#-contributing)
 
-- Character-limit overflows (name 30, subtitle 30, keywords 100, promo 170, description 4000)
-- Keyword stuffing, pricing, and superlatives in the name/subtitle
-- Competitor trademarks in name/keywords (e.g. naming Instagram/VSCO)
-- "Coming soon" / beta / placeholder text (features that aren't in the build)
-- Other-platform references (Android / Google Play)
-- External-purchase steering (Guideline 3.1.1)
-- Vague or non-compliant in-app purchase & subscription descriptions
-- Missing Support / Privacy Policy URLs
-- …and more, with a severity-bucketed report (🔴 Blocker / 🟡 Risk / 🟢 Polish) and concrete corrected copy.
+</div>
 
-## Installation
+---
+
+## Overview
+
+Metadata rejections (Guideline **2.3 — Accurate Metadata**, plus parts of 1.x, 3.x, and 5.x) are among the **most common and most avoidable** App Review failures. Each one costs you a full review cycle — often days.
+
+This skill runs a structured pre-submission pass over your listing, buckets every issue by severity (🔴 **Blocker** / 🟡 **Risk** / 🟢 **Polish**), and gives you **concrete corrected copy** — not just "this is wrong."
+
+---
+
+## ✨ What It Checks
+
+| Area | Guideline | Checks |
+|---|---|---|
+| **App name** | 2.3.7 | 30-char limit · pricing · superlatives ("#1", "Best") · keyword stuffing |
+| **Subtitle** | 2.3.7 / 5.2 | 30-char limit · competitor names · pricing |
+| **Keywords** | 2.3.7 / 5.2 | 100-char limit · competitor trademarks · wasted spaces · irrelevant terms |
+| **Description** | 2.3.1 / 2.3.3 / 2.3.10 | "coming soon"/beta · other-platform refs · keyword dumps · external-purchase steering |
+| **Promo text & What's New** | 2.3.12 | char limits · placeholder text · thin release notes |
+| **Screenshots & previews** | 2.3.3 / 2.3.4 | must show real in-app UI · no Android frames · no price/competitor overlays |
+| **In-app purchases** | 2.3.2 / 3.1.1 / 3.1.2 | char limits · vague descriptions · subscription disclosure requirements |
+| **Privacy & legal** | 5.1.1 / 5.2 | missing Privacy Policy / Support URLs · trademark misuse · demo-account reminder |
+| **Age rating** | 1.x | metadata vs. selected rating consistency |
+
+Every finding comes with **why** Apple enforces it and a **ready-to-paste fix** with character counts.
+
+---
+
+## 🚀 Quick Start
+
+Once installed, just ask Claude Code in plain language:
+
+```
+Review my App Store metadata before I submit:
+<paste your name, subtitle, keywords, description, IAPs…>
+```
+
+…or point it at a fastlane/deliver `metadata/` folder, or run it explicitly with `/appstore-metadata-review`.
+
+---
+
+## 📦 Installation
 
 ```bash
 # 1. Clone this repo
@@ -29,32 +65,74 @@ cp -r appstore-metadata-review-marketplace/skills/appstore-metadata-review ~/.cl
 cp -r appstore-metadata-review-marketplace/skills/appstore-metadata-review your-project/.claude/skills/
 ```
 
-Claude Code auto-discovers any folder containing a `SKILL.md` under `.claude/skills/`, so that's all there is to it — restart Claude Code and the skill is available.
+Claude Code auto-discovers any folder containing a `SKILL.md` under `.claude/skills/`. Restart Claude Code and the skill is live.
 
-## Usage
+---
 
-The skill triggers automatically when you ask things like *"review my App Store metadata"* or *"will this listing get rejected?"*, or you can run it explicitly:
-
-```
-/appstore-metadata-review
-```
-
-Point it at a `fastlane`/`deliver` `metadata/` folder, a metadata export, or just paste your listing text:
+## 🗂️ Directory Structure
 
 ```
-Review my App Store metadata before I submit:
-<paste name, subtitle, keywords, description, IAPs…>
+appstore-metadata-review-marketplace/
+├── README.md
+├── LICENSE
+└── skills/
+    └── appstore-metadata-review/
+        ├── SKILL.md                      # workflow + high-frequency rejection causes
+        └── references/
+            └── guidelines-checklist.md   # field-by-field guideline checklist
 ```
 
-## Updating
+The skill uses **progressive disclosure**: `SKILL.md` stays lean (it loads whenever the skill triggers), while the long guideline checklist is read only when a review actually runs.
 
-Re-clone (or `git pull`) and copy again, overwriting the old folder:
+---
+
+## 📋 Example Output
+
+```
+# Metadata Review: PhotoMagic
+
+## Summary
+High rejection risk — 8 blockers, 5 risks. All fixable in metadata.
+
+## 🔴 Blockers (fix before submitting)
+- App name — 2.3.7: 48 chars (max 30) + pricing ("Free") + superlative ("#1")
+  Fix: "PhotoMagic: Photo Editor" (24/30)
+- Description — 3.1.1: steers users to "subscribe on our website"
+  Fix: delete the line — digital subscriptions must use Apple IAP
+
+## 🟡 Risks (likely to draw a rejection)
+- What's New — 2.3.12: "Bug fixes." for a feature release
+  Fix: list the real changes
+
+## 🟢 Polish (optional improvements)
+...
+```
+
+---
+
+## 🔄 Updating
 
 ```bash
 cd appstore-metadata-review-marketplace && git pull
 cp -r skills/appstore-metadata-review ~/.claude/skills/
 ```
 
-## License
+---
 
-MIT — see [LICENSE](LICENSE). Author: Masudur Rahaman Saad.
+## 🤝 Contributing
+
+Apple revises the App Review Guidelines several times a year. PRs that update the checklist in
+[`guidelines-checklist.md`](skills/appstore-metadata-review/references/guidelines-checklist.md)
+— with a link to the relevant guideline section — are very welcome. Open an issue first for larger changes.
+
+---
+
+## ⚠️ Disclaimer
+
+This is an **unofficial** tool and is not affiliated with or endorsed by Apple. It encodes a human reading of the public [App Review Guidelines](https://developer.apple.com/app-store/review/guidelines/), which change over time and are applied at the reviewer's discretion. It reduces the odds of a metadata rejection — it does not guarantee approval. Always confirm against the current official guidelines.
+
+---
+
+## 📄 License
+
+[MIT](LICENSE) © Masudur Rahaman Saad
