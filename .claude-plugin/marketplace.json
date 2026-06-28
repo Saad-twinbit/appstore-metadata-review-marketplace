@@ -1,0 +1,15 @@
+{
+  "name": "appstore-tools",
+  "owner": {
+    "name": "YOUR_NAME",
+    "email": "dev4@pixeltouch.net"
+  },
+  "plugins": [
+    {
+      "name": "appstore-metadata-review",
+      "source": "./plugins/appstore-metadata-review",
+      "description": "Reviews App Store Connect metadata against Apple's App Review Guidelines and flags likely rejection causes before submission.",
+      "keywords": ["app-store", "ios", "app-review", "metadata", "aso", "guidelines"]
+    }
+  ]
+}

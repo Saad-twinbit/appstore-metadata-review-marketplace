@@ -1,0 +1,13 @@
+{
+  "name": "appstore-metadata-review",
+  "description": "Reviews App Store Connect metadata (name, subtitle, keywords, description, screenshots, IAPs) against Apple's App Review Guidelines and flags likely rejection causes before submission.",
+  "version": "1.0.0",
+  "author": {
+    "name": "YOUR_NAME",
+    "email": "dev4@pixeltouch.net"
+  },
+  "homepage": "https://github.com/YOUR_GITHUB_USERNAME/appstore-metadata-review-marketplace",
+  "repository": "https://github.com/YOUR_GITHUB_USERNAME/appstore-metadata-review-marketplace",
+  "license": "MIT",
+  "keywords": ["app-store", "ios", "app-review", "metadata", "aso", "guidelines"]
+}
